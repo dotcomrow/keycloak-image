@@ -27,12 +27,14 @@ public final class MembershipAttributeCache {
         for (IdpMembershipResult source : resolution.sources()) {
             storeSourceResult(user, source, now);
         }
-        storeMergedRolesFromCachedSources(user, now);
+        storeMergedRolesFromCachedSources(user);
+        user.setSingleAttribute(ATTR_SUNCOAST_TS, Long.toString(now));
     }
 
     public static void storeSourceResult(UserModel user, IdpMembershipResult source) {
         storeSourceResult(user, source, Instant.now().getEpochSecond());
-        storeMergedRolesFromCachedSources(user, Instant.now().getEpochSecond());
+        // A broker login refreshes one provider. Keep the full membership refresh due independently.
+        storeMergedRolesFromCachedSources(user);
     }
 
     public static Set<String> readCachedRoles(UserModel user) {
@@ -66,12 +68,11 @@ public final class MembershipAttributeCache {
         }
     }
 
-    private static void storeMergedRolesFromCachedSources(UserModel user, long timestamp) {
+    private static void storeMergedRolesFromCachedSources(UserModel user) {
         Set<String> roles = new LinkedHashSet<>();
         roles.addAll(readAttributeSet(user, ATTR_GITHUB_ROLES));
         roles.addAll(readAttributeSet(user, ATTR_GOOGLE_ROLES));
         user.setAttribute(ATTR_SUNCOAST_ROLES, mutableList(roles));
-        user.setSingleAttribute(ATTR_SUNCOAST_TS, Long.toString(timestamp));
     }
 
     private static Set<String> readAttributeSet(UserModel user, String attribute) {
