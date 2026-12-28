@@ -128,3 +128,9 @@ Behavior:
 - Refreshes the cached GitHub/Google membership during token issuance when the cache is stale.
 - Default cache TTL is 300 seconds and can be overridden by mapper config `cache.ttl.seconds` or `SUNCOAST_MEMBERSHIP_TOKEN_CACHE_TTL_SECONDS`.
 - Does not read or emit Keycloak realm role mappings, so stale direct Keycloak roles do not grant app/page/MFE access through this claim.
+
+## License
+
+Original work in this repository is licensed under the
+[GNU Affero General Public License, version 3 only](LICENSE) (`AGPL-3.0-only`).
+Third-party materials and files with separate license notices retain their own terms.
